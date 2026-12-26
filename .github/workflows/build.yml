@@ -5,7 +5,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o ./*.zip -d proj
+        with:
+          fetch-depth: 0
+      - run: |
+          f=$(for z in *.zip; do echo "$(git log -1 --format=%ct -- "$z") $z"; done | sort -n | tail -1 | cut -d' ' -f2-)
+          echo "Buduje: $f"
+          unzip -o "$f" -d proj
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
